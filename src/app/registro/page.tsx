@@ -3,6 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getSupabaseBrowser } from '@/lib/supabase/browser';
+export const dynamic = 'force-dynamic';
 
 export default function RegistroPage() {
   const router = useRouter();

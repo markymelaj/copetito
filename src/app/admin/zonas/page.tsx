@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { clp } from '@/lib/format';
 import { getCurrentUserContext } from '@/lib/client-session';
 import { getSupabaseBrowser } from '@/lib/supabase/browser';
+export const dynamic = 'force-dynamic';
 
 export default function AdminZonasPage() {
   const [storeId, setStoreId] = useState('');

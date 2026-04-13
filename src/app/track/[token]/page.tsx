@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { MapPreview } from '@/components/MapPreview';
 import { safeDate, statusLabel } from '@/lib/format';
 import type { PublicTrackingResponse } from '@/types/app';
+export const dynamic = 'force-dynamic';
 
 export default function TrackingPage({ params }: { params: { token: string } }) {
   const [tracking, setTracking] = useState<PublicTrackingResponse | null>(null);

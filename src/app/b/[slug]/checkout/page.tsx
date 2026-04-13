@@ -7,6 +7,7 @@ import { AddressField } from '@/components/AddressField';
 import { clp } from '@/lib/format';
 import { useCart } from '@/stores/cart';
 import type { AddressSelection, PaymentMethod, Store, StoreZone } from '@/types/app';
+export const dynamic = 'force-dynamic';
 
 export default function CheckoutPage({ params }: { params: { slug: string } }) {
   const router = useRouter();

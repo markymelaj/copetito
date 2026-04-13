@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { getCurrentUserContext } from '@/lib/client-session';
 import { getSupabaseBrowser } from '@/lib/supabase/browser';
+export const dynamic = 'force-dynamic';
 
 const vehicles = ['moto', 'auto', 'bicicleta', 'a_pie'];
 

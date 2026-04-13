@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { clp } from '@/lib/format';
+export const dynamic = 'force-dynamic';
 
 type StoreCard = {
   id: string;

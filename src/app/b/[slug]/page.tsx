@@ -6,6 +6,7 @@ import { CartButton } from '@/components/CartButton';
 import { categoryLabel, clp } from '@/lib/format';
 import { useCart } from '@/stores/cart';
 import type { Product, Store } from '@/types/app';
+export const dynamic = 'force-dynamic';
 
 export default function StorefrontPage({ params }: { params: { slug: string } }) {
   const [store, setStore] = useState<Store | null>(null);

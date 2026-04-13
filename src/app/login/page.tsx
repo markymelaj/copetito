@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getSupabaseBrowser } from '@/lib/supabase/browser';
+export const dynamic = 'force-dynamic';
 
 export default function LoginPage() {
   const router = useRouter();

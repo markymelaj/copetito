@@ -1,6 +1,6 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-let client: ReturnType<typeof createClient> | null = null;
+let client: SupabaseClient<any> | null = null;
 
 export function getSupabaseBrowser() {
   if (client) return client;
@@ -12,7 +12,7 @@ export function getSupabaseBrowser() {
     throw new Error('Faltan NEXT_PUBLIC_SUPABASE_URL o NEXT_PUBLIC_SUPABASE_ANON_KEY');
   }
 
-  client = createClient(url, anon, {
+  client = createClient<any>(url, anon, {
     auth: {
       persistSession: true,
       autoRefreshToken: true,

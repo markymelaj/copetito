@@ -5,6 +5,7 @@ import { categoryLabel, clp } from '@/lib/format';
 import { getCurrentUserContext } from '@/lib/client-session';
 import { getSupabaseBrowser } from '@/lib/supabase/browser';
 import type { ProductCategory } from '@/types/app';
+export const dynamic = 'force-dynamic';
 
 const categories: ProductCategory[] = ['promos', 'cervezas', 'destilados', 'vinos', 'mixers', 'snacks', 'cigarros', 'otros'];
 

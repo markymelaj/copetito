@@ -1,46 +1,28 @@
-# copete.app v1
+# copete.app · V1 de prueba profesional
 
-Base profesional de prueba para copete.app.
+Proyecto Next.js + Supabase orientado a botillerías en Chile.
 
-## Incluye
-
+## Qué incluye
 - Marketplace por comuna
 - Tienda pública por slug
-- Carrito y checkout
-- Sugerencia de dirección con Google Places + ubicación actual
-- Creación de pedido vía API segura
-- Tracking cliente por token
-- Vista repartidor por link con mapa y navegación
-- Panel de boti: pedidos, productos, zonas y repartidores
-- Panel superadmin: aprobación de botis + trial configurable
+- Checkout con dirección sugerida + ubicación actual
+- Zonas de reparto con valor fijo
+- Panel admin para pedidos, productos, zonas y repartidores
+- Vista repartidor con mapa y navegación
+- Backoffice para aprobar botis y ajustar trial
 
-## Requisitos
+## Variables de entorno
+Copia `.env.example` a `.env.local` o configúralas en Vercel:
 
-1. Haber corrido `copete_app_schema_v1.sql`
-2. Configurar variables de entorno usando `.env.example`
-3. Crear al menos un usuario superadmin con:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`
+- `NEXT_PUBLIC_SITE_URL`
 
-```sql
-select public.set_platform_role_by_email('tuemail@dominio.com', 'superadmin');
-```
-
-## Ejecutar
-
-```bash
-npm install
-npm run dev
-```
-
-## Flujo recomendado inicial
-
-1. Crear cuenta en `/login`
-2. Registrar boti en `/registro`
-3. Aprobar desde `/backoffice`
-4. Cargar zonas, productos y repartidores en `/admin`
-5. Compartir URL pública `/b/[slug]`
-
-## Notas
-
-- La creación pública del pedido se hace por API con `SUPABASE_SERVICE_ROLE_KEY`.
-- El tracking del repartidor usa las funciones RPC del schema.
-- El mapa usa Google Maps JS API. Para navegación del repartidor se abre Google Maps directo.
+## Deploy
+1. Corre el SQL base en Supabase.
+2. Sube este proyecto a GitHub.
+3. Configura variables en Vercel.
+4. Deploy.
+5. Crea tu usuario y promuévelo a superadmin con la función SQL.

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getCurrentUserContext } from '@/lib/client-session';
 import { getSupabaseBrowser } from '@/lib/supabase/browser';
+export const dynamic = 'force-dynamic';
 
 export default function AdminHomePage() {
   const [loading, setLoading] = useState(true);

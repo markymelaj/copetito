@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { ExternalLink, MapPinned } from 'lucide-react';
 import { MapPreview } from '@/components/MapPreview';
 import { clp, statusLabel } from '@/lib/format';
+export const dynamic = 'force-dynamic';
 
 type DriverOrder = {
   order_id: string;

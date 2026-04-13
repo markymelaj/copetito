@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { getCurrentUserContext } from '@/lib/client-session';
 import { clp, safeDate, statusLabel } from '@/lib/format';
 import { getSupabaseBrowser } from '@/lib/supabase/browser';
+export const dynamic = 'force-dynamic';
 
 export default function AdminPedidosPage() {
   const [storeId, setStoreId] = useState<string>('');

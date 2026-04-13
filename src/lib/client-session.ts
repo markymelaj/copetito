@@ -23,12 +23,14 @@ export async function getCurrentUserContext() {
     .limit(5);
   if (membershipError) throw membershipError;
 
-  const primary = memberships?.[0] ?? null;
+  const list = (memberships ?? []) as any[];
+  const primary = list[0] ?? null;
+
   return {
     session: sessionData.session,
-    profile,
-    memberships: memberships ?? [],
-    primaryStore: primary?.stores || null,
-    primaryRole: primary?.role || null,
+    profile: profile as any,
+    memberships: list,
+    primaryStore: (primary?.stores as any) || null,
+    primaryRole: (primary?.role as any) || null,
   };
 }

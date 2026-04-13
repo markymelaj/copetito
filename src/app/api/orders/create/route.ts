@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import { generateOrderCode } from '@/lib/order-code';
+export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
   try {
@@ -47,7 +48,13 @@ export async function POST(request: NextRequest) {
     const productMap = new Map((products || []).map((product: any) => [product.id, product]));
 
     let subtotal = 0;
-    const normalizedItems = body.items.map((item: any) => {
+    const normalizedItems: Array<{
+      product_id: string;
+      product_name: string;
+      quantity: number;
+      unit_price: number;
+      line_total: number;
+    }> = body.items.map((item: any) => {
       const product = productMap.get(item.product_id);
       if (!product || !product.is_available) {
         throw new Error('Hay productos inválidos o no disponibles en el carrito.');
@@ -121,7 +128,13 @@ export async function POST(request: NextRequest) {
     if (orderError || !order) throw orderError;
 
     const { error: itemsError } = await admin.from('order_items').insert(
-      normalizedItems.map((item) => ({
+      normalizedItems.map((item: {
+        product_id: string;
+        product_name: string;
+        quantity: number;
+        unit_price: number;
+        line_total: number;
+      }) => ({
         order_id: order.id,
         ...item,
       })),
